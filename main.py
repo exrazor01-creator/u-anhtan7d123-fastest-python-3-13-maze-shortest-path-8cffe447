@@ -132,6 +132,8 @@ def solve(block):
 
 def run(data):
     """Answer lines for a whole input file's bytes."""
+    if b"\r" in data:  # spec is LF-only; tolerate CRLF anyway
+        data = data.replace(b"\r\n", b"\n")
     return "\n".join(str(solve(block)) for block in data.strip().split(b"\n\n")) + "\n"
 
 
